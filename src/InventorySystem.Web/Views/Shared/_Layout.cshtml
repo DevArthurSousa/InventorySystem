@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - InventorySystem</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header><nav class="container nav">
+        <a asp-controller="Setores" asp-action="Index" class="marca">InventorySystem</a>
+        <a asp-controller="Setores" asp-action="Index">Setores</a>
+        <a asp-controller="Equipamentos" asp-action="Index">Equipamentos</a>
+        <a href="/api/equipamentos">API JSON</a>
+    </nav></header>
+    <main class="container conteudo">
+        @if (TempData["Sucesso"] is string sucesso) { <div class="alerta sucesso">@sucesso</div> }
+        @if (TempData["Erro"] is string erro) { <div class="alerta erro">@erro</div> }
+        @RenderBody()
+    </main>
+    <footer class="container">DSIA · Inventário de equipamentos</footer>
+</body>
+</html>

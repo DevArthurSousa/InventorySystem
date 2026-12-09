@@ -1,0 +1,10 @@
+.git
+**/bin
+**/obj
+.vs
+.idea
+.vscode
+*.zip
+.env*
+*.user
+*.suo

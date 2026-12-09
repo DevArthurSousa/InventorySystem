@@ -1,0 +1,10 @@
+@model SetorRequestDto
+@{ ViewData["Title"] = "Editar setor"; }
+<h1>Editar setor</h1>
+<form asp-controller="Setores" asp-action="Editar" asp-route-id="@ViewBag.Id" method="post" class="painel formulario">
+    <partial name="_Formulario" model="Model" />
+    <div class="acoes">
+        <button type="submit">Salvar</button>
+        <a asp-controller="Setores" asp-action="Index" class="botao secundario">Cancelar</a>
+    </div>
+</form>

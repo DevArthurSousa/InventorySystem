@@ -1,0 +1,26 @@
+@model EquipamentoRequestDto
+<div asp-validation-summary="All" class="erro"></div>
+<div class="campo">
+    <label asp-for="Nome"></label>
+    <input asp-for="Nome" required maxlength="150" />
+    <span asp-validation-for="Nome" class="erro"></span>
+</div>
+
+<div class="campo">
+    <label asp-for="NumeroPatrimonio"></label>
+    <input asp-for="NumeroPatrimonio" required maxlength="50" />
+    <span asp-validation-for="NumeroPatrimonio" class="erro"></span>
+</div>
+<div class="campo">
+    <label asp-for="Valor"></label>
+    <input asp-for="Valor" type="text" inputmode="decimal" pattern="-?[0-9]+(,[0-9]{1,2})?" title="Use vírgula para os centavos, por exemplo 850,50." required />
+    <small>Use vírgula para os centavos (ex.: 850,50), sem separador de milhares.</small>
+    <span asp-validation-for="Valor" class="erro"></span>
+</div>
+<div class="campo">
+    <label asp-for="SetorId"></label>
+    <select asp-for="SetorId" asp-items="ViewBag.Setores" required>
+        <option value="">Selecione um setor</option>
+    </select>
+    <span asp-validation-for="SetorId" class="erro"></span>
+</div>

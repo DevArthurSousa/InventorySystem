@@ -1,0 +1,18 @@
+@model SetorRequestDto
+<div asp-validation-summary="All" class="erro"></div>
+<div class="campo">
+    <label asp-for="Nome"></label>
+    <input asp-for="Nome" required maxlength="150" />
+    <span asp-validation-for="Nome" class="erro"></span>
+</div>
+
+<div class="campo">
+    <label asp-for="Sigla"></label>
+    <input asp-for="Sigla" required maxlength="20" />
+    <span asp-validation-for="Sigla" class="erro"></span>
+</div>
+<div class="campo">
+    <label asp-for="NumeroSala"></label>
+    <input asp-for="NumeroSala" type="number" min="0" required />
+    <span asp-validation-for="NumeroSala" class="erro"></span>
+</div>

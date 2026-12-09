@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: inventorydb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - inventory_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d inventorydb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  migrations:
+    profiles: ["app"]
+    build:
+      context: .
+      target: migrations
+    environment:
+      ConnectionStrings__DefaultConnection: &conexao "Host=postgres;Database=inventorydb;Username=postgres;Password=postgres"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    profiles: ["app"]
+    build:
+      context: .
+      target: web
+    environment:
+      ConnectionStrings__DefaultConnection: *conexao
+    ports:
+      - "127.0.0.1:5080:8080"
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+
+volumes:
+  inventory_data:

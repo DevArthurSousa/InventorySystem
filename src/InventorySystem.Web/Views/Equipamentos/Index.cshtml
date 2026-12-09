@@ -1,0 +1,32 @@
+@model IEnumerable<EquipamentoResponseDto>
+@{ ViewData["Title"] = "Equipamentos"; }
+<div class="cabecalho">
+    <div><h1>Equipamentos</h1><p>Gerencie os registros cadastrados.</p></div>
+    <a asp-controller="Equipamentos" asp-action="Cadastrar" class="botao">+ Novo equipamento</a>
+</div>
+<div class="painel tabela">
+    @if (!Model.Any())
+    {
+        <p>Nenhum registro cadastrado.</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th>Nome</th><th>Patrimônio</th><th>Setor</th><th>Valor</th><th>Ações</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nome</td><td>@item.NumeroPatrimonio</td><td>@item.SetorNome</td><td>@item.Valor.ToString("C2")</td>
+                    <td class="acoes">
+                        <a asp-controller="Equipamentos" asp-action="Editar" asp-route-id="@item.Id" class="botao secundario">Editar</a>
+                        <form asp-controller="Equipamentos" asp-action="Excluir" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Confirma a exclusão?');">
+                            <button type="submit" class="perigo">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

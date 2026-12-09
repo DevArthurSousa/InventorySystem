@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../InventorySystem.Domain/InventorySystem.Domain.csproj" />
+    <ProjectReference Include="../InventorySystem.Application/InventorySystem.Application.csproj" />
+    <ProjectReference Include="../InventorySystem.Infrastructure/InventorySystem.Infrastructure.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
