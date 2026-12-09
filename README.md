@@ -1,6 +1,6 @@
 # InventorySystem — Inventário de equipamentos
 
-- **Integrante** — Arthur Aparecido Sousa Silva
+- **Integrante** — Arthur Aparecido Sousa Silva E Isadora Santos Leal
 - **Curso e instituição** — Sistemas de Informação, UNIPAM
 - **Disciplina** — Desenvolvimento de Sistemas de Informação Avançado I (DSIA)
 
